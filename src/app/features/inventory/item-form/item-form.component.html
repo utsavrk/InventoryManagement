@@ -1,0 +1,45 @@
+<div class="card">
+    <div class="card-header">
+        <h3>{{ isEditMode ? 'Edit Item' : 'Add Item' }}</h3>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" id="name" class="form-control" formControlName="name"
+                    [ngClass]="{'is-invalid': itemForm.get('name')?.invalid && itemForm.get('name')?.touched}">
+                <div class="invalid-feedback">Name is required.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="itemCode" class="form-label">Item Code</label>
+                <input type="text" id="itemCode" class="form-control" formControlName="itemCode"
+                    [ngClass]="{'is-invalid': itemForm.get('itemCode')?.invalid && itemForm.get('itemCode')?.touched}">
+                <div class="invalid-feedback">Item Code is required.</div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="price" class="form-label">Price</label>
+                    <input type="number" id="price" class="form-control" formControlName="price" min="0" step="1"
+                        [ngClass]="{'is-invalid': itemForm.get('price')?.invalid && itemForm.get('price')?.touched}">
+                    <div class="invalid-feedback">Valid price is required.</div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input type="number" id="stock" class="form-control" formControlName="stock" min="0"
+                        [ngClass]="{'is-invalid': itemForm.get('stock')?.invalid && itemForm.get('stock')?.touched}">
+                    <div class="invalid-feedback">Valid stock is required.</div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-secondary" routerLink="/main/inventory">Cancel</button>
+                <button type="submit" class="btn btn-primary" [disabled]="itemForm.invalid || isSubmitting">
+                    {{ isSubmitting ? 'Saving...' : 'Save' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

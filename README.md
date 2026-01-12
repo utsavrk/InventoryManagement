@@ -2,6 +2,22 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
 
+## Prerequisites
+
+* **Node.js:** v22.12.0
+
+## Default Login Credentials
+
+The following users are pre-configured in the system for testing:
+
+| Full Name | Username | Password | Role ID |
+| --- | --- | --- | --- |
+| **Admin User** | `admin` | `admin` | `role_admin` |
+| **Supervisor User** | `supervisor` | `supervisor` | `role_supervisor` |
+| **Sales User** | `sales` | `password` | `role_salesperson` |
+
+I would transition from a client-side architecture to a server-side processing model by offloading transactional logic to a backend API as it would ensure better data integrity, security, and performance if the system scaled significantly.
+
 ## Development server
 
 To start a local development server, run:

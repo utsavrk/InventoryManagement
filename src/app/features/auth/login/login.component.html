@@ -1,0 +1,44 @@
+<div class="login-container">
+    <div class="card login-card">
+        <div class="brand-section">
+            <h3>Inventory Management</h3>
+            <p>Please sign in to continue</p>
+        </div>
+
+        @if (errorMsg()) {
+        <div class="alert alert-danger py-2 small mb-3">
+            {{ errorMsg() }}
+        </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" formControlName="username"
+                    placeholder="Enter username" [attr.disabled]="isLoading() ? true : null">
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <input [type]="showPassword() ? 'text' : 'password'" class="form-control" id="password"
+                        formControlName="password" placeholder="Enter password"
+                        [attr.disabled]="isLoading() ? true : null">
+                    <button class="btn btn-toggle-password" type="button" (click)="togglePasswordVisibility()"
+                        [disabled]="isLoading()">
+                        {{ showPassword() ? 'Hide' : 'Show' }}
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login" [disabled]="isLoading() || loginForm.invalid">
+                @if (isLoading()) {
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Logging in...
+                } @else {
+                Login
+                }
+            </button>
+        </form>
+    </div>
+</div>

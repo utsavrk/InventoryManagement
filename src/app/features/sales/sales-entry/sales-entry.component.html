@@ -1,0 +1,93 @@
+<div class="row">
+    <div class="col-md-7">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                Product Search
+            </div>
+            <div class="card-body">
+                <input type="text" class="form-control mb-3" placeholder="Search items by name or Item Code..."
+                    [formControl]="searchControl">
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-2 align-content-start"
+                    style="height: 400px; overflow-y: auto;">
+                    @if (isLoadingItems()) {
+                    <div class="col-12 h-100 d-flex justify-content-center align-items-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    } @else {
+                    @for (item of filteredItems(); track item.id) {
+                    <div class="col">
+                        <div class="card h-100 item-card" [class.out-of-stock]="item.stock === 0"
+                            (click)="item.stock > 0 && addToCart(item)">
+                            <div class="card-body p-2 d-flex flex-column">
+                                <h6 class="card-title text-truncate mb-1" [title]="item.name">{{ item.name }}</h6>
+                                <small class="text-muted mb-1">{{ item.itemCode }}</small>
+                                <div class="d-flex justify-content-between align-items-end mt-auto">
+                                    <span class="fw-bold text-primary">{{ item.price | currency:'Rs. ':'symbol':'1.0-0'
+                                        }}</span>
+                                    <small [class.text-danger]="item.stock === 0" [class.text-success]="item.stock > 0">
+                                        {{ item.stock > 0 ? (item.stock + ' in stock') : 'Out of stock' }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    } @empty {
+                    <div class="col-12 text-center p-3 text-muted">No items found matching search.</div>
+                    }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                Current Sale
+            </div>
+            <div class="card-body">
+                @if (cart().length === 0) {
+                <p class="text-center text-muted my-3">Cart is empty</p>
+                } @else {
+
+                <app-table [data]="cart()" [columns]="columns" [isLoading]="false"
+                    emptyMessage="Cart is empty."></app-table>
+
+                <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-3">
+                    <h5>Total:</h5>
+                    <h5>{{ cartTotal() | currency:'Rs. ':'symbol':'1.2-2' }}</h5>
+                </div>
+
+                <button class="btn btn-success w-100 mt-3" [disabled]="cart().length === 0 || isProcessing()"
+                    (click)="processSale()">
+                    @if (isProcessing()) {
+                    <span class="spinner-border spinner-border-sm"></span> Processing...
+                    } @else {
+                    Complete Sale
+                    }
+                </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #nameTpl let-item>
+    {{ item.item.name }}
+</ng-template>
+
+<ng-template #qtyTpl let-item>
+    <input type="number" class="form-control form-control-sm" [ngModel]="item.quantity"
+        (ngModelChange)="updateQuantity(item, $event)" min="1" [max]="item.item.stock">
+</ng-template>
+
+<ng-template #totalTpl let-item>
+    {{ item.item.price * item.quantity | currency:'Rs. ':'symbol':'1.2-2' }}
+</ng-template>
+
+<ng-template #actionsTpl let-item>
+    <button class="btn btn-sm btn-outline-danger" (click)="removeFromCart(item)">x</button>
+</ng-template>

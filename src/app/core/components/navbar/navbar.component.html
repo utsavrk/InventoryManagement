@@ -1,0 +1,55 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4" *ngIf="authService.isLoggedIn()">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/" (click)="closeMenu()">Inventory Management</a>
+        <button class="navbar-toggler" type="button" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" [class.show]="isMenuOpen" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                @if (authService.hasPermission('view_dashboard')) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/main/dashboard" routerLinkActive="active"
+                        (click)="closeMenu()">Dashboard</a>
+                </li>
+                }
+                @if (authService.hasPermission('manage_users')) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/main/users" routerLinkActive="active"
+                        (click)="closeMenu()">Users</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/main/roles" routerLinkActive="active"
+                        (click)="closeMenu()">Roles</a>
+                </li>
+                }
+                @if (authService.hasPermission('view_items')) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/main/inventory" routerLinkActive="active"
+                        (click)="closeMenu()">Inventory</a>
+                </li>
+                }
+                @if (authService.hasPermission('make_sales')) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/main/sales/entry" routerLinkActive="active"
+                        (click)="closeMenu()">Sales</a>
+                </li>
+                }
+                @if (authService.hasPermission('view_sales')) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/main/sales/history" routerLinkActive="active"
+                        (click)="closeMenu()">Sales
+                        History</a>
+                </li>
+                }
+            </ul>
+            <div class="d-flex align-items-center">
+                @if (authService.currentUser(); as user) {
+                <span class="text-white me-3">
+                    {{ user.fullName }} ({{ authService.currentRole()?.name }})
+                </span>
+                }
+                <button class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+</nav>

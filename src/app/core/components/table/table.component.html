@@ -1,0 +1,36 @@
+<div class="table-responsive">
+    @if (isLoading()) {
+    <div class="text-center p-5">
+        <div class="spinner-border" role="status"></div>
+    </div>
+    } @else {
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                @for (col of columns(); track col.header) {
+                <th [style.width]="col.width">{{ col.header }}</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for (row of data(); track $index) {
+            <tr>
+                @for (col of columns(); track col.header) {
+                <td>
+                    @if (col.template) {
+                    <ng-container *ngTemplateOutlet="col.template; context: { $implicit: row }"></ng-container>
+                    } @else {
+                    {{ row[col.key!] }}
+                    }
+                </td>
+                }
+            </tr>
+            } @empty {
+            <tr>
+                <td [attr.colspan]="columns().length" class="text-center">{{ emptyMessage() }}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    }
+</div>

@@ -1,0 +1,88 @@
+.login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f2f5;
+    padding: 20px;
+}
+
+.login-card {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+}
+
+.brand-section {
+    text-align: center;
+
+    h3 {
+        color: #333;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: #666;
+        font-size: 0.9rem;
+    }
+}
+
+.form-label {
+    font-weight: 600;
+    color: #444;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    &:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+    }
+}
+
+.btn-toggle-password {
+    border: 1px solid #ddd;
+    background-color: #f8f9fa;
+    color: #555;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 1rem;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #e9ecef;
+    }
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 1rem;
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover:not(:disabled) {
+        background-color: #0b5ed7;
+    }
+
+    &:disabled {
+        background-color: #a0c4ff;
+        cursor: not-allowed;
+    }
+}

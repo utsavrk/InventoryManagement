@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Sales History</h2>
+    <a routerLink="/main/sales/entry" class="btn btn-primary">New Sale</a>
+</div>
+
+<app-table [data]="sales()" [columns]="columns" [isLoading]="isLoading()" emptyMessage="No sales recorded."></app-table>
+
+<ng-template #dateTpl let-sale>
+    {{ sale.date | date:'short' }}
+</ng-template>
+
+<ng-template #itemsTpl let-sale>
+    <ul class="list-unstyled mb-0">
+        @for (item of sale.saleItems; track item.itemId) {
+        <li>{{ item.quantity }}x {{ item.itemName }}</li>
+        }
+    </ul>
+</ng-template>
+
+<ng-template #amountTpl let-sale>
+    {{ sale.totalAmount | currency:'Rs. ':'symbol':'1.2-2' }}
+</ng-template>

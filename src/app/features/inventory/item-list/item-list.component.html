@@ -1,0 +1,34 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Inventory Items</h2>
+    @if (canManage) {
+    <a routerLink="/main/inventory/new" class="btn btn-primary">Add Item</a>
+    }
+</div>
+
+<div class="mb-3">
+    <input type="text" class="form-control" placeholder="Search items..." [formControl]="searchControl">
+</div>
+
+<app-table [data]="filteredItems()" [columns]="columns" [isLoading]="isLoading()"
+    emptyMessage="No items found."></app-table>
+
+<ng-template #priceTpl let-item>
+    {{ item.price | currency:'Rs. ':'symbol':'1.2-2' }}
+</ng-template>
+
+<ng-template #stockTpl let-item>
+    <span [class.text-danger]="item.stock === 0" [class.text-danger]="item.stock < 10">
+        {{ item.stock }}
+    </span>
+</ng-template>
+
+<ng-template #dateTpl let-item>
+    {{ item.updatedAt | date:'short' }}
+</ng-template>
+
+<ng-template #actionsTpl let-item>
+    @if (canManage) {
+    <a [routerLink]="['/main/inventory', item.id]" class="btn btn-sm btn-outline-secondary me-2">Edit</a>
+    <button class="btn btn-sm btn-outline-danger" (click)="deleteItem(item)">Delete</button>
+    }
+</ng-template>

@@ -1,0 +1,50 @@
+<div class="card">
+    <div class="card-header">
+        <h3>{{ isEditMode ? 'Edit Role' : 'Add Role' }}</h3>
+    </div>
+    <div class="card-body">
+        <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Role Name</label>
+                <input type="text" id="name" class="form-control" formControlName="name"
+                    [ngClass]="{'is-invalid': roleForm.get('name')?.invalid && roleForm.get('name')?.touched}">
+                <div class="invalid-feedback">Role Name is required.</div>
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label mb-0">Permissions</label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="selectAllPermissions()">
+                        {{ roleForm.get('permissions')?.value.length === availablePermissions.length ? 'Deselect All' :
+                        'Select All' }}
+                    </button>
+                </div>
+                <div class="d-flex flex-wrap gap-3">
+                    @for (perm of availablePermissions; track perm.id) {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" [value]="perm.id"
+                            [checked]="hasPermission(perm.id)" (change)="onPermissionChange($event, perm.id)">
+                        <label class="form-check-label">
+                            {{ perm.name }}
+                            <small class="text-muted d-block">{{ perm.description }}</small>
+                        </label>
+                    </div>
+                    }
+                </div>
+                @if (roleForm.get('permissions')?.invalid && roleForm.get('permissions')?.touched) {
+                <div class="text-danger small mt-2">
+                    At least one permission is required.
+                </div>
+                }
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-secondary" routerLink="/main/roles">Cancel</button>
+                <button type="submit" class="btn btn-primary" [disabled]="roleForm.invalid || isSubmitting">
+                    {{ isSubmitting ? 'Saving...' : 'Save' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+@if (isLoading()) {
+<div class="loading-overlay">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+    @if (message()) {
+    <div class="mt-2 text-muted fw-bold">{{ message() }}</div>
+    }
+</div>
+}

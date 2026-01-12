@@ -1,0 +1,38 @@
+.item-card {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+    background-color: #fff;
+
+    &:hover:not(.out-of-stock) {
+        transform: translateY(-2px);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+    }
+
+    &.out-of-stock {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background-color: #f8f9fa;
+        box-shadow: none !important;
+    }
+
+    .item-name {
+        font-size: 0.9rem;
+        max-width: 65%;
+    }
+
+    .item-price {
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .item-code {
+        font-size: 0.75rem;
+    }
+
+    .stock-badge {
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 0.35em 0.65em;
+    }
+}
