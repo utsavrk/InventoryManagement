@@ -10,11 +10,11 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 The following users are pre-configured in the system for testing:
 
-| Full Name | Username | Password | Role ID |
-| --- | --- | --- | --- |
-| **Admin User** | `admin` | `admin` | `role_admin` |
-| **Supervisor User** | `supervisor` | `supervisor` | `role_supervisor` |
-| **Sales User** | `sales` | `password` | `role_salesperson` |
+| Full Name | Username | Password |
+| --- | --- | --- |
+| **Admin User** | `admin` | `admin` |
+| **Supervisor User** | `supervisor` | `supervisor` |
+| **Sales User** | `sales` | `password` |
 
 I would transition from a client-side architecture to a server-side processing model by offloading transactional logic to a backend API as it would ensure better data integrity, security, and performance if the system scaled significantly.
 
