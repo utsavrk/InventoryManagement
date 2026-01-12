@@ -21,8 +21,10 @@ export class NavbarComponent {
     }
 
     logout() {
-        this.authService.logout();
-        this.isMenuOpen = false;
+        if (confirm('Are you sure you want to logout?')) {
+            this.authService.logout();
+            this.isMenuOpen = false;
+        }
     }
 
     closeMenu() {
